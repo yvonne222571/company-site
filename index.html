@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Pure Radiance Lab Co. - Beauty & Skincare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+      /* ===== SIDE PANEL NAV ===== */
+      .side-nav {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        z-index: 400;
+        display: flex;
+      }
+
+      .side-nav__rail {
+        width: 64px;
+        height: 100%;
+        background: linear-gradient(180deg, #1a1a2e, #4a0030);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+        position: relative;
+        z-index: 2;
+      }
+
+      .side-nav__logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: #c2185b;
+        color: #fff;
+        font-weight: 800;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 28px;
+        flex-shrink: 0;
+      }
+
+      .side-nav__items {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+        padding: 0 8px;
+        flex: 1;
+      }
+
+      .side-nav__btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
+        padding: 10px 4px;
+        border-radius: 10px;
+        border: none;
+        background: transparent;
+        color: rgba(255,255,255,0.55);
+        cursor: pointer;
+        transition: all 0.25s;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .side-nav__btn:hover,
+      .side-nav__btn.active {
+        background: rgba(194,24,91,0.3);
+        color: #fff;
+      }
+
+      .side-nav__btn.active {
+        background: #c2185b;
+      }
+
+      .side-nav__btn-icon {
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .side-nav__btn-label {
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        text-align: center;
+        line-height: 1.2;
+      }
+
+      .side-nav__cart {
+        font-size: 22px;
+        cursor: pointer;
+        padding: 10px;
+        color: rgba(255,255,255,0.55);
+        border: none;
+        background: transparent;
+        transition: color 0.2s;
+      }
+
+      .side-nav__cart:hover { color: #fff; }
+
+      .side-nav__panel {
+        position: absolute;
+        left: 64px;
+        top: 0;
+        height: 100%;
+        width: 240px;
+        background: #fff;
+        box-shadow: 6px 0 32px rgba(0,0,0,0.18);
+        transform: translateX(-110%);
+        transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .side-nav__panel.open {
+        transform: translateX(0);
+      }
+
+      .side-nav__panel-header {
+        background: linear-gradient(135deg, #1a1a2e, #4a0030);
+        padding: 24px 20px 20px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .side-nav__panel-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .side-nav__panel-close {
+        background: rgba(255,255,255,0.15);
+        border: none;
+        color: #fff;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+
+      .side-nav__panel-close:hover {
+        background: rgba(255,255,255,0.3);
+      }
+
+      .side-nav__panel-body {
+        flex: 1;
+        padding: 20px 16px;
+        overflow-y: auto;
+      }
+
+      .side-nav__panel-desc {
+        font-size: 12px;
+        color: #6b7280;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #fce4ec;
+      }
+
+      .side-nav__panel-links {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .side-nav__panel-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #1a1a2e;
+        font-size: 13px;
+        font-weight: 500;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+      }
+
+      .side-nav__panel-link:hover {
+        background: #fff5f7;
+        border-color: #fce4ec;
+        color: #c2185b;
+      }
+
+      .side-nav__panel-link-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: #fce4ec;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+
+      .side-nav__panel-link:hover .side-nav__panel-link-icon {
+        background: #c2185b;
+      }
+
+      .side-nav__panel-cta {
+        margin: 20px 16px 16px;
+        background: linear-gradient(135deg, #c2185b, #880e4f);
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        width: calc(100% - 32px);
+        font-family: 'Poppins', sans-serif;
+        transition: opacity 0.2s;
+      }
+
+      .side-nav__panel-cta:hover { opacity: 0.9; }
+
+      .side-nav__backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.25);
+        z-index: 399;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+
+      .side-nav__backdrop.visible {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .main-content {
+        margin-left: 64px !important;
+      }
+
+      .sidebar { display: none !important; }
+    </style>
+  </head>
+  <body>
+
+    <!-- BACKDROP -->
+    <div class="side-nav__backdrop" id="sideBackdrop" onclick="closePanel()"></div>
+
+    <!-- SIDE NAV -->
+    <div class="side-nav">
+      <div class="side-nav__rail">
+        <div class="side-nav__logo">PR</div>
+        <div class="side-nav__items">
+          <button class="side-nav__btn active" onclick="openPanel('home', this)" title="Home">
+            <span class="side-nav__btn-icon">🏠</span>
+            <span class="side-nav__btn-label">Home</span>
+          </button>
+          <button class="side-nav__btn" onclick="openPanel('consultation', this)" title="Book a Consultation">
+            <span class="side-nav__btn-icon">📅</span>
+            <span class="side-nav__btn-label">Book</span>
+          </button>
+          <button class="side-nav__btn" onclick="openPanel('portal', this)" title="Client Portal">
+            <span class="side-nav__btn-icon">👤</span>
+            <span class="side-nav__btn-label">Portal</span>
+          </button>
+          <button class="side-nav__btn" onclick="openPanel('cases', this)" title="Case Studies">
+            <span class="side-nav__btn-icon">📋</span>
+            <span class="side-nav__btn-label">Cases</span>
+          </button>
+          <button class="side-nav__btn" onclick="openPanel('research', this)" title="Research">
+            <span class="side-nav__btn-icon">🔬</span>
+            <span class="side-nav__btn-label">Research</span>
+          </button>
+          <button class="side-nav__btn" onclick="openPanel('resources', this)" title="Resources">
+            <span class="side-nav__btn-icon">📚</span>
+            <span class="side-nav__btn-label">Resources</span>
+          </button>
+        </div>
+        <button class="side-nav__cart">🛒</button>
+      </div>
+
+      <!-- FLY-OUT PANEL -->
+      <div class="side-nav__panel" id="sidePanel">
+        <div class="side-nav__panel-header">
+          <div class="side-nav__panel-title" id="panelTitle">🏠 Home</div>
+          <button class="side-nav__panel-close" onclick="closePanel()">✕</button>
+        </div>
+        <div class="side-nav__panel-body">
+          <p class="side-nav__panel-desc" id="panelDesc"></p>
+          <div class="side-nav__panel-links" id="panelLinks"></div>
+        </div>
+        <button class="side-nav__panel-cta" id="panelCta">Go There →</button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- NAVBAR -->
+      <nav class="navbar">
+        <div class="navbar__logo">
+          <div class="navbar__logo-icon"><span>PR</span></div>
+          <div class="navbar__logo-text">
+            <span class="navbar__logo-main">Pure Radiance</span>
+            <span class="navbar__logo-sub">LAB CO.</span>
+          </div>
+        </div>
+        <ul class="navbar__links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#skincare">Skincare</a></li>
+          <li><a href="#makeup">Makeup</a></li>
+          <li><a href="#supplements">Supplements</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <button class="navbar__btn">Shop Now</button>
+      </nav>
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <!-- BACKGROUND SLIDES -->
+  <div class="hero__bg">
+    <div class="hero__bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1400&q=90')"></div>
+    <div class="hero__bg-slide" style="background-image: url('https://images.unsplash.com/photo-1596704017254-9b5135b93f08?w=1400&q=90')"></div>
+    <div class="hero__bg-slide" style="background-image: url('https://images.unsplash.com/photo-1612344441107-ef12287e4872?w=1400&q=90')"></div>
+    <div class="hero__bg-slide" style="background-image: url('https://images.unsplash.com/photo-1614644147798-f8c0fc9da7f6?w=1400&q=90')"></div>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="hero__overlay"></div>
+  <!-- FLOATING BACKGROUND PARTICLES -->
+<div class="hero__particles">
+  <div class="hero__particle hero__particle--1">🌸</div>
+  <div class="hero__particle hero__particle--2">✨</div>
+  <div class="hero__particle hero__particle--3">🌿</div>
+  <div class="hero__particle hero__particle--4">💫</div>
+  <div class="hero__particle hero__particle--5">🌺</div>
+  <div class="hero__particle hero__particle--6">✨</div>
+  <div class="hero__particle hero__particle--7">🌸</div>
+  <div class="hero__particle hero__particle--8">💎</div>
+  <div class="hero__particle hero__particle--9">🌿</div>
+  <div class="hero__particle hero__particle--10">💫</div>
+  <div class="hero__particle hero__particle--11">✨</div>
+  <div class="hero__particle hero__particle--12">🌺</div>
+</div>
+
+  <!-- FLOATING BEAUTY GRAPHICS -->
+  <div class="hero__float hero__float--1">✨ 100% Natural</div>
+  <div class="hero__float hero__float--2">💄 Melanin Glow</div>
+  <div class="hero__float hero__float--3">🌿 Dermatologist Tested</div>
+  <div class="hero__float hero__float--4"></div>
+  <div class="hero__float hero__float--5"></div>
+
+  <!-- MODEL — blends into background -->
+  <div class="hero__model">
+    <div class="hero__model-slides">
+      <img class="hero__model-img active" src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=900&q=90" alt="Beautiful Black woman">
+      <img class="hero__model-img" src="https://images.unsplash.com/photo-1523264653568-d3d4032d1476?w=900&q=90" alt="Beautiful Black woman">
+      <img class="hero__model-img" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=90" alt="Beautiful Black woman afro">
+      <img class="hero__model-img" src="https://images.unsplash.com/photo-1614644147798-f8c0fc9da7f6?w=900&q=90" alt="Beautiful melanin woman">
+    </div>
+    <div class="hero__model-glow"></div>
+  </div>
+
+  <!-- TEXT CONTENT -->
+  <div class="hero__content">
+    <p class="hero__tag">✨ Natural & Luxurious</p>
+    <h1 class="hero__title">Radiance <br>Starts Within</h1>
+    <p class="hero__subtitle">Premium skincare crafted to bring out your natural glow. Celebrating every shade of beautiful.</p>
+    <div class="hero__buttons">
+      <button class="hero__btn hero__btn--primary">Shop Collection</button>
+      <button class="hero__btn hero__btn--outline">Learn More</button>
+    </div>
+  </div>
+
+</section>
+
+      <!-- ABOUT -->
+      <section class="about" id="about">
+        <div class="about__image">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Beautiful woman">
+          <div class="about__image-badge">
+            <span>10K+</span>
+            <p>Happy Customers</p>
+          </div>
+        </div>
+        <div class="about__content">
+          <p class="about__tag">🌸 Our Story</p>
+          <h2>Beauty That Celebrates <br> Every Shade</h2>
+          <p class="about__lead">At Pure Radiance Lab, we believe true beauty comes in every shade and tone. Born from a deep passion for celebrating melanin-rich skin, we set out to create products that truly work for women of colour.</p>
+          <p>Every formula is dermatologist tested, cruelty free and made with natural ingredients that nourish your skin from the inside out.</p>
+          <p>Our supplements are designed to work alongside your skincare routine, boosting collagen, hydration and radiance from within.</p>
+          <div class="about__stats">
+            <div class="about__stat"><h3>50+</h3><p>Products</p></div>
+            <div class="about__stat"><h3>10K+</h3><p>Customers</p></div>
+            <div class="about__stat"><h3>5</h3><p>Years of Research</p></div>
+            <div class="about__stat"><h3>100%</h3><p>Natural</p></div>
+          </div>
+          <button class="hero__btn hero__btn--primary" style="margin-top: 24px;">Read Full Story</button>
+        </div>
+      </section>
+
+      <!-- BENEFITS BAR -->
+      <section class="benefits">
+        <div class="benefits__item" onclick="openSection('skincare-info')">🌿 <span>Natural Skincare</span>
+          <div class="benefits__dropdown" id="skincare-info">
+            <h3>🧴 Our Skincare Range</h3>
+            <p>Our skincare products use 100% natural ingredients — dermatologist tested and safe for all skin types.</p>
+            <a href="#skincare">Browse Skincare →</a>
+          </div>
+        </div>
+        <div class="benefits__item" onclick="openSection('shipping')">🚚 <span>Free Shipping</span>
+          <div class="benefits__dropdown" id="shipping">
+            <h3>🚚 Shipping Information</h3>
+            <p>Free shipping on all orders over $50. Delivered across Africa and worldwide within 3-7 business days.</p>
+            <a href="#">Track My Order →</a>
+          </div>
+        </div>
+        <div class="benefits__item" onclick="openSection('derma')">💎 <span>Dermatologist Tested</span>
+          <div class="benefits__dropdown" id="derma">
+            <h3>💎 Clinically Approved</h3>
+            <p>Every Pure Radiance formula is tested and approved by certified dermatologists. Safe for sensitive skin.</p>
+            <a href="#about">Learn More →</a>
+          </div>
+        </div>
+        <div class="benefits__item" onclick="openSection('eco')">♻️ <span>Eco-Friendly</span>
+          <div class="benefits__dropdown" id="eco">
+            <h3>♻️ Our Green Promise</h3>
+            <p>All our packaging is 100% recyclable and biodegradable. We are committed to protecting the environment.</p>
+            <a href="#">Our Sustainability Story →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="categories" id="skincare">
+        <h2 class="section__heading">Shop By Category</h2>
+        <p class="section__sub">Everything your skin needs, all in one place</p>
+        <div class="categories__grid">
+          <div class="category__card">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80" alt="Skincare">
+            <div class="category__info">
+              <div class="category__icon">🧴</div>
+              <h3>Skincare</h3>
+              <p>Serums, moisturizers and cleansers for glowing skin</p>
+              <a href="skincare.html" class="category__link">Explore →</a>
+            </div>
+          </div>
+          <div class="category__card category__card--featured" id="makeup">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=400&q=80" alt="Makeup">
+            <div class="category__info">
+              <div class="category__icon">💄</div>
+              <h3>Makeup</h3>
+              <p>Long-lasting, skin-friendly makeup for every occasion</p>
+              <a href="#makeup" class="category__link">Explore →</a>
+            </div>
+          </div>
+          <div class="category__card" id="supplements">
+            <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&q=80" alt="Supplements">
+            <div class="category__info">
+              <div class="category__icon">💊</div>
+              <h3>Supplements</h3>
+              <p>Vitamins and collagen boosters for beauty from within</p>
+              <a href="#supplements" class="category__link">Explore →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+     <!-- PRODUCTS -->
+<section class="products" id="skincare-products">
+  <div class="products__header">
+    <p class="products__tag">🧴 Pure Radiance Skincare</p>
+    <h2 class="section__heading">Discover Your Glow</h2>
+    <p class="section__sub">Premium skincare crafted for melanin-rich skin — natural, effective and luxurious</p>
+
+    <!-- FILTER TABS -->
+    <div class="products__filters">
+      <button class="products__filter active" onclick="filterProducts('all')">All Products</button>
+      <button class="products__filter" onclick="filterProducts('serum')">Serums</button>
+      <button class="products__filter" onclick="filterProducts('moisturizer')">Moisturizers</button>
+      <button class="products__filter" onclick="filterProducts('cleanser')">Cleansers</button>
+      <button class="products__filter" onclick="filterProducts('treatment')">Treatments</button>
+    </div>
+  </div>
+
+  <div class="products__grid">
+
+    <!-- CARD 1 -->
+    <div class="product__card" data-category="serum">
+      <div class="product__image">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=90" alt="Rose Glow Serum">
+        <div class="product__badge">Best Seller</div>
+        <div class="product__overlay">
+          <h4>How to Use</h4>
+          <p>Apply 3-4 drops to clean skin every morning and night. Gently press into face and neck. Follow with moisturizer.</p>
+        </div>
+      </div>
+      <div class="product__info">
+        <div class="product__top">
+          <span class="product__tag">Serum</span>
+          <span class="product__availability available">● In Stock</span>
+        </div>
+        <h4 class="product__name">Rose Glow Serum</h4>
+        <p class="product__desc">Vitamin C & Rose extract for radiant, even-toned skin</p>
+        <div class="product__ingredients">
+          <span>🌹 Rose Extract</span>
+          <span>☀️ Vitamin C</span>
+          <span>💧 Hyaluronic Acid</span>
+        </div>
+        <div class="product__footer">
+          <span class="product__price">$38.00</span>
+          <button class="product__btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product__card" data-category="moisturizer">
+      <div class="product__image">
+        <img src="https://images.unsplash.com/photo-1611080541599-8c6dbde6ed28?w=500&q=90" alt="Green Tea Moisturizer">
+        <div class="product__badge product__badge--new">New</div>
+        <div class="product__overlay">
+          <h4>How to Use</h4>
+          <p>Apply a small amount to face and neck after serum. Use morning and night for best results. Suitable for all skin types.</p>
+        </div>
+      </div>
+      <div class="product__info">
+        <div class="product__top">
+          <span class="product__tag">Moisturizer</span>
+          <span class="product__availability available">● In Stock</span>
+        </div>
+        <h4 class="product__name">Green Tea Moisturizer</h4>
+        <p class="product__desc">Lightweight antioxidant-rich daily cream for deep hydration</p>
+        <div class="product__ingredients">
+          <span>🍵 Green Tea</span>
+          <span>🌿 Aloe Vera</span>
+          <span>🫐 Blueberry Extract</span>
+        </div>
+        <div class="product__footer">
+          <span class="product__price">$32.00</span>
+          <button class="product__btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product__card" data-category="cleanser">
+      <div class="product__image">
+        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=500&q=90" alt="Honey Cleanser">
+        <div class="product__overlay">
+          <h4>How to Use</h4>
+          <p>Massage onto wet skin in circular motions for 60 seconds. Rinse thoroughly with warm water. Use morning and evening.</p>
+        </div>
+      </div>
+      <div class="product__info">
+        <div class="product__top">
+          <span class="product__tag">Cleanser</span>
+          <span class="product__availability available">● In Stock</span>
+        </div>
+        <h4 class="product__name">Honey Glow Cleanser</h4>
+        <p class="product__desc">Gentle honey-based cleanser that removes impurities without stripping</p>
+        <div class="product__ingredients">
+          <span>🍯 Raw Honey</span>
+          <span>🌸 Rose Water</span>
+          <span>🌾 Oat Extract</span>
+        </div>
+        <div class="product__footer">
+          <span class="product__price">$28.00</span>
+          <button class="product__btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="product__card" data-category="treatment">
+      <div class="product__image">
+        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&q=90" alt="Collagen Treatment">
+        <div class="product__badge product__badge--sale">Sale</div>
+        <div class="product__overlay">
+          <h4>How to Use</h4>
+          <p>Apply a thin layer to clean skin 2-3 times per week at night. Leave on for 20 minutes then rinse. Do not use daily.</p>
+        </div>
+      </div>
+      <div class="product__info">
+        <div class="product__top">
+          <span class="product__tag">Treatment</span>
+          <span class="product__availability available">● In Stock</span>
+        </div>
+        <h4 class="product__name">Collagen Boost Mask</h4>
+        <p class="product__desc">Intensive collagen treatment mask for firm, youthful-looking skin</p>
+        <div class="product__ingredients">
+          <span>💎 Collagen</span>
+          <span>🌺 Hibiscus</span>
+          <span>✨ Retinol</span>
+        </div>
+        <div class="product__footer">
+          <span class="product__price"><s style="color:#999;font-size:14px">$55.00</s> $42.00</span>
+          <button class="product__btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="product__card" data-category="serum">
+      <div class="product__image">
+        <img src="https://images.unsplash.com/photo-1570194065650-d99fb4abbd90?w=500&q=90" alt="Niacinamide Serum">
+        <div class="product__overlay">
+          <h4>How to Use</h4>
+          <p>Apply 2-3 drops to clean skin before moisturizer. Use morning and night. Safe to layer with other serums.</p>
+        </div>
+      </div>
+      <div class="product__info">
+        <div class="product__top">
+          <span class="product__tag">Serum</span>
+          <span class="product__availability low">● Low Stock</span>
+        </div>
+        <h4 class="product__name">Niacinamide Glow Serum</h4>
+        <p class="product__desc">10% Niacinamide serum to minimize pores and even skin tone</p>
+        <div class="product__ingredients">
+          <span>⚗️ Niacinamide</span>
+          <span>🫧 Zinc</span>
+          <span>💧 Panthenol</span>
+        </div>
+        <div class="product__footer">
+          <span class="product__price">$34.00</span>
+          <button class="product__btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="product__card" data-category="moisturizer">
+      <div class="product__image">
+        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500&q=90" alt="Shea Butter Cream">
+        <div class="product__badge product__badge--new">New</div>
+        <div class="product__overlay">
+          <h4>How to Use</h4>
+          <p>Warm a small amount between palms and apply to face and body. Best used after shower on slightly damp skin for maximum absorption.</p>
+        </div>
+      </div>
+      <div class="product__info">
+        <div class="product__top">
+          <span class="product__tag">Moisturizer</span>
+          <span class="product__availability available">● In Stock</span>
+        </div>
+        <h4 class="product__name">African Shea Butter Cream</h4>
+        <p class="product__desc">Rich shea butter cream specially formulated for melanin-rich skin</p>
+        <div class="product__ingredients">
+          <span>🧈 Shea Butter</span>
+          <span>🥥 Coconut Oil</span>
+          <span>🌻 Argan Oil</span>
+        </div>
+        <div class="product__footer">
+          <span class="product__price">$36.00</span>
+          <button class="product__btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+      <!-- TESTIMONIALS -->
+      <section class="testimonials" id="testimonials">
+        <h2 class="section__heading">What Our Customers Say</h2>
+        <div class="testimonials__grid">
+          <div class="testimonial__card">
+            <p class="testimonial__text">"My skin has never looked better! The Rose Glow Serum is absolutely amazing. I get compliments every day."</p>
+            <div class="testimonial__author">
+              <div class="testimonial__avatar">S</div>
+              <div><strong>Sarah M.</strong><span>⭐⭐⭐⭐⭐</span></div>
+            </div>
+          </div>
+          <div class="testimonial__card">
+            <p class="testimonial__text">"The collagen supplements have made such a difference. My skin feels firmer and more youthful after just 4 weeks!"</p>
+            <div class="testimonial__author">
+              <div class="testimonial__avatar">A</div>
+              <div><strong>Amina K.</strong><span>⭐⭐⭐⭐⭐</span></div>
+            </div>
+          </div>
+          <div class="testimonial__card">
+            <p class="testimonial__text">"Pure Radiance products are now a staple in my routine. The makeup feels so light and lasts all day!"</p>
+            <div class="testimonial__author">
+              <div class="testimonial__avatar">L</div>
+              <div><strong>Lisa T.</strong><span>⭐⭐⭐⭐⭐</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- CLIENT PORTAL -->
+      <section class="info-section info-section--dark" id="portal">
+        <div class="info-section__content">
+          <p class="hero__tag">👤 Your Account</p>
+          <h2>Client Portal</h2>
+          <p>Track your orders, manage your subscriptions and access your personalised skincare recommendations.</p>
+          <button class="hero__btn hero__btn--primary">Login to Portal</button>
+        </div>
+      </section>
+
+      <!-- CASE STUDIES -->
+      <section class="info-section" id="cases">
+        <div class="info-section__content">
+          <p class="hero__tag">📋 Real Results</p>
+          <h2>Case Studies</h2>
+          <p>See real transformation stories from our customers. Before and after results from women who used Pure Radiance Lab products for 30, 60 and 90 days.</p>
+          <button class="hero__btn hero__btn--primary">View Case Studies</button>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section class="info-section info-section--dark" id="research">
+        <div class="info-section__content">
+          <p class="hero__tag">🔬 Science & Beauty</p>
+          <h2>Research & Experiments</h2>
+          <p>Every Pure Radiance formula is backed by science. Explore our ingredient research, clinical trials and the experiments behind our most loved products.</p>
+          <button class="hero__btn hero__btn--primary">Explore Research</button>
+        </div>
+      </section>
+
+      <!-- RESOURCES -->
+      <section class="info-section" id="resources">
+        <div class="info-section__content">
+          <p class="hero__tag">📚 Learn & Grow</p>
+          <h2>Resources</h2>
+          <p>Free skincare guides, tutorials, ingredient glossaries and expert tips to help you understand your skin and build the perfect routine.</p>
+          <button class="hero__btn hero__btn--primary">Browse Resources</button>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="newsletter">
+        <h2>Join the Radiance Community</h2>
+        <p>Get exclusive offers, skincare tips and new launches straight to your inbox.</p>
+        <div class="newsletter__form">
+          <input type="email" placeholder="Enter your email address">
+          <button>Subscribe</button>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <div class="navbar__logo" style="margin-bottom:16px;">
+              <div class="navbar__logo-icon"><span>PR</span></div>
+              <div class="navbar__logo-text">
+                <span class="navbar__logo-main" style="color:white;">Pure Radiance</span>
+                <span class="navbar__logo-sub">LAB CO.</span>
+              </div>
+            </div>
+            <p>Beauty that starts from within. Natural, luxurious and made for you.</p>
+          </div>
+          <div class="footer__links">
+            <h4>Shop</h4>
+            <a href="#skincare">Skincare</a>
+            <a href="#makeup">Makeup</a>
+            <a href="#supplements">Supplements</a>
+          </div>
+          <div class="footer__links">
+            <h4>Company</h4>
+            <a href="#about">About Us</a>
+            <a href="#resources">Resources</a>
+            <a href="#consultation">Contact</a>
+          </div>
+          <div class="footer__links">
+            <h4>Help</h4>
+            <a href="#portal">Client Portal</a>
+            <a href="#cases">Case Studies</a>
+            <a href="#research">Research</a>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© 2026 Pure Radiance Lab Co. All rights reserved.</p>
+        </div>
+      </footer>
+
+    </div><!-- end main-content -->
+
+    <script>
+      // ===== PANEL DATA =====
+      const panelData = {
+        home: {
+          title: '🏠 Home',
+          desc: 'Jump to any section of the Pure Radiance website.',
+          cta: 'Go to Top',
+          ctaHref: '#home',
+          links: [
+            { icon: '✨', label: 'Hero / Top of Page', href: '#home' },
+            { icon: '🛍️', label: 'Shop By Category', href: '#skincare' },
+            { icon: '⭐', label: 'Best Sellers', href: '#products' },
+            { icon: '💬', label: 'Testimonials', href: '#testimonials' },
+            { icon: '🌸', label: 'Our Story', href: '#about' },
+          ]
+        },
+        consultation: {
+          title: '📅 Book a Consultation',
+          desc: 'Speak with our skincare experts and get personalised advice.',
+          cta: 'Book Now',
+          ctaHref: '#consultation',
+          links: [
+            { icon: '📅', label: 'Schedule a Session', href: '#consultation' },
+            { icon: '💆', label: 'Skin Assessment', href: '#consultation' },
+            { icon: '🧴', label: 'Product Recommendations', href: '#consultation' },
+            { icon: '📞', label: 'Contact Us', href: '#consultation' },
+          ]
+        },
+        portal: {
+          title: '👤 Client Portal',
+          desc: 'Manage your account, orders and personalised skincare plan.',
+          cta: 'Login to Portal',
+          ctaHref: '#portal',
+          links: [
+            { icon: '🔑', label: 'Login / Sign Up', href: '#portal' },
+            { icon: '📦', label: 'Track My Orders', href: '#portal' },
+            { icon: '🔄', label: 'My Subscriptions', href: '#portal' },
+            { icon: '💅', label: 'My Skincare Plan', href: '#portal' },
+          ]
+        },
+        cases: {
+          title: '📋 Case Studies',
+          desc: 'Real transformation stories from our customers over 30, 60 & 90 days.',
+          cta: 'View All Case Studies',
+          ctaHref: '#cases',
+          links: [
+            { icon: '🗓️', label: '30-Day Results', href: '#cases' },
+            { icon: '📆', label: '60-Day Transformations', href: '#cases' },
+            { icon: '🏆', label: '90-Day Success Stories', href: '#cases' },
+            { icon: '📸', label: 'Before & After Gallery', href: '#cases' },
+          ]
+        },
+        research: {
+          title: '🔬 Research & Experiments',
+          desc: 'The science behind our formulas — ingredients, trials and discoveries.',
+          cta: 'Explore Research',
+          ctaHref: '#research',
+          links: [
+            { icon: '🧪', label: 'Ingredient Science', href: '#research' },
+            { icon: '📊', label: 'Clinical Trials', href: '#research' },
+            { icon: '🌿', label: 'Botanical Extracts', href: '#research' },
+            { icon: '💊', label: 'Supplement Research', href: '#research' },
+          ]
+        },
+        resources: {
+          title: '📚 Resources',
+          desc: 'Free guides, tutorials and expert tips to help you understand your skin.',
+          cta: 'Browse All Resources',
+          ctaHref: '#resources',
+          links: [
+            { icon: '📖', label: 'Skincare Guides', href: '#resources' },
+            { icon: '🎬', label: 'Video Tutorials', href: '#resources' },
+            { icon: '🔤', label: 'Ingredient Glossary', href: '#resources' },
+            { icon: '💡', label: 'Expert Tips & Blog', href: '#resources' },
+          ]
+        },
+      };
+
+      let currentPanel = null;
+
+      function openPanel(key, btn) {
+        const data = panelData[key];
+        if (!data) return;
+
+        document.querySelectorAll('.side-nav__btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (currentPanel === key) {
+          closePanel();
+          return;
+        }
+        currentPanel = key;
+
+        document.getElementById('panelTitle').textContent = data.title;
+        document.getElementById('panelDesc').textContent = data.desc;
+
+        const cta = document.getElementById('panelCta');
+        cta.textContent = data.cta;
+        cta.onclick = () => { window.location.hash = data.ctaHref; closePanel(); };
+
+        document.getElementById('panelLinks').innerHTML = data.links.map(l => `
+          <a class="side-nav__panel-link" href="${l.href}" onclick="closePanel()">
+            <span class="side-nav__panel-link-icon">${l.icon}</span>
+            ${l.label}
+          </a>
+        `).join('');
+
+        document.getElementById('sidePanel').classList.add('open');
+        document.getElementById('sideBackdrop').classList.add('visible');
+      }
+
+      function closePanel() {
+        document.getElementById('sidePanel').classList.remove('open');
+        document.getElementById('sideBackdrop').classList.remove('visible');
+        currentPanel = null;
+      }
+
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+      // ===== BACKGROUND SLIDESHOW =====
+      let heroCurrent = 0;
+      const bgSlides = document.querySelectorAll('.hero__bg-slide');
+      function nextHeroSlide() {
+        bgSlides[heroCurrent].classList.remove('active');
+        heroCurrent = (heroCurrent + 1) % bgSlides.length;
+        bgSlides[heroCurrent].classList.add('active');
+      }
+      setInterval(nextHeroSlide, 6000);
+
+      // ===== MODEL IMAGE SLIDESHOW =====
+      let modelCurrent = 0;
+      const modelImgs = document.querySelectorAll('.hero__model-img');
+      function nextModelImg() {
+        modelImgs[modelCurrent].classList.remove('active');
+        modelCurrent = (modelCurrent + 1) % modelImgs.length;
+        modelImgs[modelCurrent].classList.add('active');
+      }
+      setInterval(nextModelImg, 4000);
+
+      // ===== BENEFITS DROPDOWNS =====
+      function openSection(id) {
+        document.querySelectorAll('.benefits__dropdown').forEach(d => d.classList.remove('open'));
+        document.getElementById(id).classList.toggle('open');
+      }
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.benefits__item')) {
+          document.querySelectorAll('.benefits__dropdown').forEach(d => d.classList.remove('open'));
+        }
+      });
+
+      // PRODUCT FILTER
+  function filterProducts(category) {
+    const cards = document.querySelectorAll('.product__card');
+    const filters = document.querySelectorAll('.products__filter');
+
+    filters.forEach(f => f.classList.remove('active'));
+    event.target.classList.add('active');
+
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+    </script>
+
+  </body>
+</html>

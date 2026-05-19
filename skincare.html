@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Skincare Guide — Pure Radiance Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="skincare.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="skincare-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar__logo">
+        <div class="navbar__logo-icon"><span>PR</span></div>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-main">Pure Radiance</span>
+          <span class="navbar__logo-sub">LAB CO.</span>
+        </div>
+      </div>
+      <ul class="navbar__links">
+        <li><a href="index.html">← Back to Home</a></li>
+        <li><a href="#skin-types">Skin Types</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#ingredients">Ingredients</a></li>
+        <li><a href="#dermatologist">Dermatologist</a></li>
+        <li><a href="#appointment">Book</a></li>
+      </ul>
+      <button class="navbar__btn" onclick="window.location='index.html'">Shop Now</button>
+    </nav>
+
+    <!-- HERO -->
+<section class="sk-hero">
+  <div class="sk-hero__overlay"></div>
+  <div class="sk-hero__content">
+    <p class="sk-hero__tag">🌿 Pure Radiance Botanicals</p>
+    <h1 class="sk-hero__title">Your Skin. <br>Your <em>Glow.</em> <br>Your Story.</h1>
+    <p class="sk-hero__sub">From the richness of the earth to the radiance of your skin — discover the natural ingredients and rituals behind beautiful, healthy skin.</p>
+    <div class="sk-hero__badges">
+      <span class="sk-hero__badge">🌿 Plant Based</span>
+      <span class="sk-hero__badge">🍯 Natural Extracts</span>
+      <span class="sk-hero__badge">✨ Melanin Friendly</span>
+      <span class="sk-hero__badge">🔬 Science Backed</span>
+    </div>
+  
+  </div>
+</section>
+    </section>
+
+    <!-- SKIN TYPES -->
+<div class="sk-section__header">
+  <p class="sk-tag">🔬 Know Your Skin</p>
+  <h2>What Is Your Skin Type?</h2>
+  <p class="sk-sub">Click on your skin type below to discover your personalised skincare routine and product recommendations.</p>
+</div>
+
+      <div class="sk-types__grid">
+
+        <div class="sk-type__card" onclick="showSkinType('oily')">
+          <div class="sk-type__icon">💧</div>
+          <h3>Oily Skin</h3>
+          <p>Excess shine, enlarged pores, prone to breakouts</p>
+          <span class="sk-type__btn">Learn More →</span>
+        </div>
+
+        <div class="sk-type__card" onclick="showSkinType('dry')">
+          <div class="sk-type__icon">🌵</div>
+          <h3>Dry Skin</h3>
+          <p>Tight feeling, flaky patches, dull complexion</p>
+          <span class="sk-type__btn">Learn More →</span>
+        </div>
+
+        <div class="sk-type__card" onclick="showSkinType('combination')">
+          <div class="sk-type__icon">☯️</div>
+          <h3>Combination Skin</h3>
+          <p>Oily T-zone, dry cheeks, mixed concerns</p>
+          <span class="sk-type__btn">Learn More →</span>
+        </div>
+
+        <div class="sk-type__card" onclick="showSkinType('sensitive')">
+          <div class="sk-type__icon">🌸</div>
+          <h3>Sensitive Skin</h3>
+          <p>Easily irritated, redness, reacts to products</p>
+          <span class="sk-type__btn">Learn More →</span>
+        </div>
+
+        <div class="sk-type__card" onclick="showSkinType('normal')">
+          <div class="sk-type__icon">✨</div>
+          <h3>Normal Skin</h3>
+          <p>Balanced, minimal concerns, naturally glowing</p>
+          <span class="sk-type__btn">Learn More →</span>
+        </div>
+
+      </div>
+
+      <!-- SKIN TYPE DETAIL PANEL -->
+      <div class="sk-type__panel" id="skinTypePanel">
+        <button class="sk-type__close" onclick="closeSkinType()">✕ Close</button>
+        <div id="skinTypeContent"></div>
+      </div>
+
+    </section>
+
+    <!-- SKINCARE ROUTINE -->
+    <section class="sk-section sk-section--dark" id="products">
+      <div class="sk-section__header">
+        <p class="sk-tag" style="color:#f8bbd0">🧴 Build Your Routine</p>
+        <h2 style="color:white">The Perfect Skincare Routine</h2>
+        <p class="sk-sub" style="color:#c9a0b0">Follow these steps every morning and night for glowing, healthy skin</p>
+      </div>
+
+      <div class="sk-routine__steps">
+
+        <div class="sk-routine__step">
+          <div class="sk-routine__number">01</div>
+          <div class="sk-routine__content">
+            <h3>Cleanse</h3>
+            <p>Remove dirt, oil and impurities without stripping your skin's natural moisture barrier.</p>
+            <div class="sk-routine__product">
+              <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=200&q=80" alt="Cleanser">
+              <div>
+                <strong>Honey Glow Cleanser</strong>
+                <span>$28.00</span>
+                <button class="sk-btn sk-btn--small">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-routine__step">
+          <div class="sk-routine__number">02</div>
+          <div class="sk-routine__content">
+            <h3>Tone</h3>
+            <p>Balance your skin's pH and prepare it to absorb the next steps in your routine more effectively.</p>
+            <div class="sk-routine__product">
+              <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=200&q=80" alt="Toner">
+              <div>
+                <strong>Rose Petal Toner</strong>
+                <span>$24.00</span>
+                <button class="sk-btn sk-btn--small">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-routine__step">
+          <div class="sk-routine__number">03</div>
+          <div class="sk-routine__content">
+            <h3>Serum</h3>
+            <p>Target specific skin concerns with concentrated active ingredients that penetrate deep into the skin.</p>
+            <div class="sk-routine__product">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&q=80" alt="Serum">
+              <div>
+                <strong>Rose Glow Serum</strong>
+                <span>$38.00</span>
+                <button class="sk-btn sk-btn--small">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-routine__step">
+          <div class="sk-routine__number">04</div>
+          <div class="sk-routine__content">
+            <h3>Moisturize</h3>
+            <p>Lock in hydration and create a protective barrier that keeps skin soft, plump and healthy all day.</p>
+            <div class="sk-routine__product">
+              <img src="https://images.unsplash.com/photo-1611080541599-8c6dbde6ed28?w=200&q=80" alt="Moisturizer">
+              <div>
+                <strong>Green Tea Moisturizer</strong>
+                <span>$32.00</span>
+                <button class="sk-btn sk-btn--small">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-routine__step">
+          <div class="sk-routine__number">05</div>
+          <div class="sk-routine__content">
+            <h3>Treat</h3>
+            <p>Use targeted treatments 2-3 times per week to address specific concerns like hyperpigmentation or ageing.</p>
+            <div class="sk-routine__product">
+              <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=200&q=80" alt="Treatment">
+              <div>
+                <strong>Collagen Boost Mask</strong>
+                <span>$42.00</span>
+                <button class="sk-btn sk-btn--small">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INGREDIENTS -->
+    <section class="sk-section" id="ingredients">
+      <div class="sk-section__header">
+        <p class="sk-tag">🌿 What Goes Inside</p>
+        <h2>Natural Ingredients & Their Benefits</h2>
+        <p class="sk-sub">Every Pure Radiance product is made with carefully selected natural ingredients. Here is what each one does for your skin.</p>
+      </div>
+
+      <div class="sk-ingredients__grid">
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">🌹</div>
+          <h3>Rose Extract</h3>
+          <p class="sk-ingredient__benefit">Brightening & Anti-inflammatory</p>
+          <p>Rich in antioxidants and Vitamin C, rose extract brightens skin tone, reduces redness and protects against environmental damage. Ideal for all skin types especially sensitive skin.</p>
+          <div class="sk-ingredient__found">Found in: Rose Glow Serum, Honey Cleanser</div>
+        </div>
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">🍯</div>
+          <h3>Raw Honey</h3>
+          <p class="sk-ingredient__benefit">Antibacterial & Moisturising</p>
+          <p>A natural humectant that draws moisture into the skin. Raw honey has antibacterial properties that help fight acne-causing bacteria while keeping skin soft and hydrated.</p>
+          <div class="sk-ingredient__found">Found in: Honey Glow Cleanser</div>
+        </div>
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">🍵</div>
+          <h3>Green Tea Extract</h3>
+          <p class="sk-ingredient__benefit">Antioxidant & Anti-ageing</p>
+          <p>Packed with polyphenols that neutralise free radicals and slow down signs of ageing. Green tea also reduces inflammation and controls excess oil production for clearer skin.</p>
+          <div class="sk-ingredient__found">Found in: Green Tea Moisturizer</div>
+        </div>
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">🧈</div>
+          <h3>African Shea Butter</h3>
+          <p class="sk-ingredient__benefit">Deep Moisturising & Healing</p>
+          <p>Sourced from West Africa, shea butter is rich in fatty acids and vitamins A, E and F. It deeply moisturises, improves skin elasticity and is especially beneficial for melanin-rich skin prone to dryness.</p>
+          <div class="sk-ingredient__found">Found in: African Shea Butter Cream</div>
+        </div>
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">☀️</div>
+          <h3>Vitamin C</h3>
+          <p class="sk-ingredient__benefit">Brightening & Collagen Boosting</p>
+          <p>One of the most powerful antioxidants in skincare. Vitamin C fades dark spots and hyperpigmentation, boosts collagen production and gives skin a radiant, even glow. Essential for melanin-rich skin.</p>
+          <div class="sk-ingredient__found">Found in: Rose Glow Serum</div>
+        </div>
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">⚗️</div>
+          <h3>Niacinamide</h3>
+          <p class="sk-ingredient__benefit">Pore Minimising & Brightening</p>
+          <p>Also known as Vitamin B3, niacinamide minimises the appearance of pores, controls oil production, fades dark spots and strengthens the skin's moisture barrier. Safe for all skin types.</p>
+          <div class="sk-ingredient__found">Found in: Niacinamide Glow Serum</div>
+        </div>
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">💎</div>
+          <h3>Collagen</h3>
+          <p class="sk-ingredient__benefit">Firming & Anti-ageing</p>
+          <p>Collagen is the protein responsible for skin elasticity and firmness. As we age collagen production decreases. Our collagen treatments help restore skin structure and reduce fine lines.</p>
+          <div class="sk-ingredient__found">Found in: Collagen Boost Mask</div>
+        </div>
+
+        <div class="sk-ingredient__card">
+          <div class="sk-ingredient__icon">🌿</div>
+          <h3>Aloe Vera</h3>
+          <p class="sk-ingredient__benefit">Soothing & Hydrating</p>
+          <p>A natural healing plant that soothes irritated skin, reduces redness and provides deep hydration without feeling greasy. Perfect for sensitive and acne-prone skin types.</p>
+          <div class="sk-ingredient__found">Found in: Green Tea Moisturizer, Honey Cleanser</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DERMATOLOGIST CHAT -->
+    <section class="sk-section sk-section--pink" id="dermatologist">
+      <div class="sk-section__header">
+        <p class="sk-tag">👩‍⚕️ Expert Advice</p>
+        <h2>Message a Dermatologist</h2>
+        <p class="sk-sub">Have a skin concern? Send a message to our certified dermatologists and get personalised advice within 24 hours.</p>
+      </div>
+
+      <div class="sk-chat">
+        <div class="sk-chat__window" id="chatWindow">
+          <div class="sk-chat__message sk-chat__message--doctor">
+            <div class="sk-chat__avatar">👩‍⚕️</div>
+            <div class="sk-chat__bubble">
+              <strong>Dr. Amina Wanjiru</strong>
+              <p>Hello! I am Dr. Amina, your Pure Radiance dermatologist. How can I help you today? Feel free to ask me anything about your skin, products or routine! 🌸</p>
+            </div>
+          </div>
+        </div>
+        <div class="sk-chat__input">
+          <input type="text" id="chatInput" placeholder="Type your skin concern here..." onkeypress="handleChat(event)">
+          <button onclick="sendMessage()">Send 💬</button>
+        </div>
+        <p class="sk-chat__note">* This is a demo chat. For real consultations please book an appointment below.</p>
+      </div>
+    </section>
+
+    <!-- BOOK APPOINTMENT -->
+    <section class="sk-section" id="appointment">
+      <div class="sk-section__header">
+        <p class="sk-tag">📅 Book a Session</p>
+        <h2>Book a Dermatologist Appointment</h2>
+        <p class="sk-sub">Schedule a one-on-one consultation with our certified dermatologists for a personalised skincare plan.</p>
+      </div>
+
+      <div class="sk-appointment">
+        <div class="sk-appointment__form">
+          <div class="sk-form__row">
+            <div class="sk-form__group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="sk-form__group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="sk-form__row">
+            <div class="sk-form__group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+254 700 000 000">
+            </div>
+            <div class="sk-form__group">
+              <label>Preferred Date</label>
+              <input type="date">
+            </div>
+          </div>
+          <div class="sk-form__row">
+            <div class="sk-form__group">
+              <label>Skin Type</label>
+              <select>
+                <option>Select your skin type</option>
+                <option>Oily Skin</option>
+                <option>Dry Skin</option>
+                <option>Combination Skin</option>
+                <option>Sensitive Skin</option>
+                <option>Normal Skin</option>
+              </select>
+            </div>
+            <div class="sk-form__group">
+              <label>Consultation Type</label>
+              <select>
+                <option>Select type</option>
+                <option>General Skin Consultation</option>
+                <option>Acne Treatment Plan</option>
+                <option>Hyperpigmentation Treatment</option>
+                <option>Anti-Ageing Routine</option>
+                <option>Product Recommendation</option>
+              </select>
+            </div>
+          </div>
+          <div class="sk-form__group">
+            <label>Describe Your Skin Concern</label>
+            <textarea placeholder="Tell us about your main skin concerns, current routine and any products you are already using..."></textarea>
+          </div>
+          <button class="sk-btn sk-btn--primary sk-btn--full" onclick="bookAppointment()">Book My Appointment 📅</button>
+        </div>
+
+        <div class="sk-appointment__info">
+          <h3>What to Expect</h3>
+          <div class="sk-expect__item">
+            <span>✅</span>
+            <p>Confirmation email within 2 hours of booking</p>
+          </div>
+          <div class="sk-expect__item">
+            <span>✅</span>
+            <p>30 minute one-on-one video or in-person consultation</p>
+          </div>
+          <div class="sk-expect__item">
+            <span>✅</span>
+            <p>Personalised skincare routine tailored to your skin type</p>
+          </div>
+          <div class="sk-expect__item">
+            <span>✅</span>
+            <p>Product recommendations from our full range</p>
+          </div>
+          <div class="sk-expect__item">
+            <span>✅</span>
+            <p>Follow-up check-in after 4 weeks</p>
+          </div>
+          <div class="sk-appointment__price">
+            <h4>Consultation Fee</h4>
+            <p class="sk-price">$25.00 <span>/ session</span></p>
+            <p>First consultation is FREE for new customers!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer__bottom" style="padding: 24px; text-align:center;">
+        <p>© 2026 Pure Radiance Lab Co. — <a href="index.html" style="color:#f8bbd0">Back to Home</a></p>
+      </div>
+    </footer>
+
+    <script>
+      // SKIN TYPE DATA
+      const skinTypes = {
+        oily: {
+          title: "💧 Oily Skin",
+          description: "Oily skin produces excess sebum which gives a shiny appearance especially in the T-zone. It is prone to enlarged pores, blackheads and acne breakouts.",
+          signs: ["Shiny or greasy appearance", "Enlarged or visible pores", "Frequent blackheads and whiteheads", "Makeup doesn't last long", "Breakouts are common"],
+          routine: ["Use a gentle foaming cleanser twice daily", "Apply an alcohol-free toner with niacinamide", "Use a lightweight water-based serum", "Moisturise with an oil-free gel moisturizer", "Use clay masks 2-3 times per week"],
+          recommended: ["Niacinamide Glow Serum — controls oil and minimises pores", "Honey Glow Cleanser — gentle deep cleansing", "Green Tea Moisturizer — lightweight and non-greasy"]
+        },
+        dry: {
+          title: "🌵 Dry Skin",
+          description: "Dry skin lacks moisture and natural oils, resulting in a tight, flaky or rough texture. It can feel uncomfortable and look dull without proper hydration.",
+          signs: ["Tight or uncomfortable feeling", "Flaky or rough patches", "Dull and lacklustre appearance", "Fine lines more visible", "Skin feels itchy sometimes"],
+          routine: ["Use a creamy gentle cleanser", "Apply a hydrating toner with rose water", "Layer a hyaluronic acid serum", "Moisturise with a rich cream", "Use a hydrating mask weekly"],
+          recommended: ["African Shea Butter Cream — deep moisturising", "Rose Glow Serum — hyaluronic acid for hydration", "Collagen Boost Mask — intensive hydration treatment"]
+        },
+        combination: {
+          title: "☯️ Combination Skin",
+          description: "Combination skin has both oily and dry areas. The T-zone (forehead, nose, chin) is oily while cheeks may be normal or dry.",
+          signs: ["Shiny T-zone but dry cheeks", "Pores visible mainly on nose", "Breakouts in oily areas only", "Different areas need different care", "Skin changes with seasons"],
+          routine: ["Use a balanced gentle cleanser", "Apply toner to oily areas only", "Use a lightweight serum all over", "Moisturise differently on different areas", "Spot treat oily areas with niacinamide"],
+          recommended: ["Niacinamide Glow Serum — balances oil and hydration", "Green Tea Moisturizer — suitable for combination skin", "Honey Glow Cleanser — balanced cleansing"]
+        },
+        sensitive: {
+          title: "🌸 Sensitive Skin",
+          description: "Sensitive skin reacts easily to products, environmental factors and stress. It requires extra gentle care with fragrance-free and minimal ingredient products.",
+          signs: ["Redness and flushing easily", "Burning or stinging sensation", "Reacts to new products quickly", "Skin feels tight and uncomfortable", "Prone to rashes and irritation"],
+          routine: ["Use fragrance-free gentle cleanser", "Apply soothing toner with aloe vera", "Use minimal ingredient serum", "Moisturise with calming cream", "Always patch test new products"],
+          recommended: ["Honey Glow Cleanser — gentle and soothing", "Rose Glow Serum — anti-inflammatory rose extract", "African Shea Butter Cream — calming and healing"]
+        },
+        normal: {
+          title: "✨ Normal Skin",
+          description: "Normal skin is well-balanced with minimal concerns. It has a natural glow, small pores and rarely experiences breakouts or sensitivity.",
+          signs: ["Balanced moisture levels", "Small and barely visible pores", "Smooth and even texture", "Rarely breaks out", "Glows naturally"],
+          routine: ["Cleanse gently morning and night", "Apply a balanced toner", "Use a brightening serum", "Moisturise to maintain balance", "Use treatments to maintain glow"],
+          recommended: ["Rose Glow Serum — maintains natural radiance", "Green Tea Moisturizer — maintains balance", "Collagen Boost Mask — preventative anti-ageing"]
+        }
+      };
+
+      function showSkinType(type) {
+        const data = skinTypes[type];
+        const panel = document.getElementById('skinTypePanel');
+        const content = document.getElementById('skinTypeContent');
+
+        content.innerHTML = `
+          <h2>${data.title}</h2>
+          <p class="sk-panel__desc">${data.description}</p>
+          <div class="sk-panel__grid">
+            <div class="sk-panel__col">
+              <h4>🔍 Signs You Have This Skin Type</h4>
+              <ul>${data.signs.map(s => `<li>${s}</li>`).join('')}</ul>
+            </div>
+            <div class="sk-panel__col">
+              <h4>📋 Recommended Routine</h4>
+              <ul>${data.routine.map(r => `<li>${r}</li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="sk-panel__products">
+            <h4>🌸 Pure Radiance Products For You</h4>
+            ${data.recommended.map(p => `<div class="sk-panel__product">✅ ${p}</div>`).join('')}
+          </div>
+          <a href="#appointment" class="sk-btn sk-btn--primary" onclick="closeSkinType()">Book a Consultation →</a>
+        `;
+
+        panel.classList.add('open');
+        panel.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function closeSkinType() {
+        document.getElementById('skinTypePanel').classList.remove('open');
+      }
+
+      // CHAT
+      const doctorReplies = [
+        "That is a great question! Based on what you described, I would recommend starting with a gentle cleanser and building from there. 🌸",
+        "For melanin-rich skin, Vitamin C serums are extremely beneficial for evening out skin tone and reducing hyperpigmentation. ✨",
+        "It sounds like your skin barrier may be compromised. Try simplifying your routine and focusing on hydration first. 💧",
+        "I would love to give you a more personalised recommendation. Please book an appointment below so we can discuss your skin in detail! 📅",
+        "That is completely normal! Many of our customers experience this. Our Rose Glow Serum would be perfect for your concern. 🌹",
+        "Remember to always patch test new products on your inner arm before applying to your face. Safety first! 💎"
+      ];
+
+      let replyIndex = 0;
+
+      function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const window = document.getElementById('chatWindow');
+        const message = input.value.trim();
+        if (!message) return;
+
+        // User message
+        window.innerHTML += `
+          <div class="sk-chat__message sk-chat__message--user">
+            <div class="sk-chat__bubble sk-chat__bubble--user">
+              <p>${message}</p>
+            </div>
+            <div class="sk-chat__avatar">👩🏾</div>
+          </div>
+        `;
+
+        input.value = '';
+        window.scrollTop = window.scrollHeight;
+
+        // Doctor reply after 1 second
+        setTimeout(() => {
+          const reply = doctorReplies[replyIndex % doctorReplies.length];
+          replyIndex++;
+          window.innerHTML += `
+            <div class="sk-chat__message sk-chat__message--doctor">
+              <div class="sk-chat__avatar">👩‍⚕️</div>
+              <div class="sk-chat__bubble">
+                <strong>Dr. Amina Wanjiru</strong>
+                <p>${reply}</p>
+              </div>
+            </div>
+          `;
+          window.scrollTop = window.scrollHeight;
+        }, 1000);
+      }
+
+      function handleChat(e) {
+        if (e.key === 'Enter') sendMessage();
+      }
+
+      function bookAppointment() {
+        alert('Thank you for booking! You will receive a confirmation email within 2 hours. Your first consultation is FREE! 🌸');
+      }
+    </script>
+<!-- SKIN TYPE POPUP -->
+<div class="sk-popup__backdrop" id="popupBackdrop" onclick="closeSkinType()"></div>
+<div class="sk-popup" id="skinTypePopup">
+  <button class="sk-popup__close" onclick="closeSkinType()">✕</button>
+  <div id="skinTypeContent"></div>
+</div>
+  </body>
+</html>
